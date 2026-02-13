@@ -1,0 +1,52 @@
+[user]
+	name = <replace me>
+	email = <replace me>
+
+[alias]
+	configs = config --list --show-origin
+	co = checkout
+	cop = checkout -p
+  c = commit
+	ci = commit
+	cf = commit --fixup
+	ca = commit --amend
+	cia = commit --amend --no-edit
+	cm = commit -m
+	cp = cherry-pick
+	cpc = cherry-pick --continue
+	a = add
+  ap = add -p
+	br = branch
+	m = merge
+	diff = diff --ignore-space-change
+	dc = diff --cached
+	f = fetch
+	go = "!sh -c 'git fetch; git checkout $1; git reset --hard origin/$1' -"
+  p = push -u origin HEAD
+	put = push origin head -u
+	pf = push --force-with-lease
+	pwl = push origin head -u --force-with-lease
+	nuke = "!sh -c 'git reset head $1; git checkout $1' -"
+	recon = "!sh -c 'git add .; git rebase --continue' -"
+	rom = rebase origin/master:
+  ro = !sh -c 'git rebase --onto $1 $2 $(git rev-parse --abbrev-ref HEAD)' -
+	graph = log --oneline --color --graph --decorate
+	lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
+	rc = rebase --continue
+	rhu = !git reset --hard $(git rev-parse --symbolic-full-name @{u})
+	unstage = reset HEAD --
+	logout = credential-cache exit
+	s = status -sb
+	st = status -sb
+	sta = status -sb
+	stat = status -sb
+	statu = status -sb
+	alias = ! git config --get-regexp ^alias\\. | sed -e s/^alias\\.// -e s/\\ /\\ =\\ /
+
+[filter "media"]
+	required = true
+	clean = git media clean %f
+	smudge = git media smudge %f
+
+[init]
+	defaultBranch = main
